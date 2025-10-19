@@ -1,0 +1,37 @@
+[project]
+name = "gameoflife"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+requires-python = ">=3.13"
+dependencies = [
+    "click>=8.3.0",
+    "numpy>=2.3.4",
+]
+
+[dependency-groups]
+dev = [
+    "ruff>=0.14.1",
+    "basedpyright>=1.31.7",
+
+]
+[tool.ruff]
+extend-exclude = ["tests", "examples", "notebooks"]
+target-version = "py313"
+line-length = 88
+
+[tool.ruff.lint]
+mccabe.max-complexity = 11
+select = ["ALL"]
+ignore = ["COM812", "D105", "TRY003", "EM101", "FIX002", "PLR0913", "S311"]
+pydocstyle.convention = "numpy"
+
+[tool.basedpyright]
+reportImplicitStringConcatenation = "none"
+reportUnreachable = "none"
+reportUnknownMemberType = "none"
+reportUnknownVariableType = "none"
+reportAny = "none"
+reportMissingTypeStubs = "none"
+reportPrivateUsage = "none"
+reportImportCycles = "none"
